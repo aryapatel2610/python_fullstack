@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <table class="table table-dark">
+        <thead>
+            <tr>
+                <th scope="col">gender</th>
+                <th scope="col">name</th>
+                <th scope="col">location</th>
+                <th scope="col">city</th>
+                <th scope="col">state</th>
+                <th scope="col">country</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>
+    <script>
+        fetch("https://randomuser.me/api/?results=10", {
+            method: "GET"
+        })
+            .then((res) => {
+                return res.json()
+            })
+            .then((res) => {
+                console.log(res)
+
+                res.results.forEach((data, index) => {
+
+                    console.log(data)
+
+                    let tbody = document.querySelector("tbody")
+                    let trow = tbody.insertRow()
+
+                    let gendercell = trow.insertCell(0)
+                    let namecell = trow.insertCell(1)
+                    let locationcell = trow.insertCell(2)
+                    let citycell = trow.insertCell(3)
+                    let statecell = trow.insertCell(4)
+                    let countrycell = trow.insertCell(5)
+
+                    gendercell.textContent = data.gender
+
+                    namecell.textContent = data.name.first + " " + data.name.last
+
+                    locationcell.textContent = data.location.street.number + " " + data.location.street.name
+
+                    citycell.textContent = data.location.city
+                    
+
+                    statecell.textContent = data.location.state
+
+                    countrycell.textContent = data.location.country 
+                })
+            })
+    </script>
+ 
+</body>
+
+</html>
